@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -41,7 +41,7 @@ jobs:
           fi
 
       - name: Run pytest suite
-        run: pytest -q
+        run: python -m pytest -q
 
   dashboard:
     name: Dashboard ESLint & Vitest
