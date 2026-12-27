@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pipeline",
+    "step",
+    "rights_id",
+    "range_key",
+    "idempotency_key",
+    "paid_inference"
+  ],
+  "properties": {
+    "pipeline": {
+      "const": "media"
+    },
+    "step": {
+      "enum": [
+        "ytdlp",
+        "whisper",
+        "ffmpeg"
+      ]
+    },
+    "rights_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "range_key": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 96
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "paid_inference": {
+      "const": 0
+    }
+  }
+}

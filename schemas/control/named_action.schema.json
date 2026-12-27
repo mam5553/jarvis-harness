@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "plan_id",
+    "session_id",
+    "name",
+    "args_json",
+    "args_hash",
+    "state",
+    "lease"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "plan_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "name": {
+      "enum": [
+        "desktop.status",
+        "browser.status"
+      ]
+    },
+    "args_json": {
+      "const": "{}"
+    },
+    "args_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "state": {
+      "enum": [
+        "queued",
+        "blocked",
+        "done",
+        "link_down"
+      ]
+    },
+    "lease": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

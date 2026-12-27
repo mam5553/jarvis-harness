@@ -1,0 +1,45 @@
+{
+  "ablation_subset": {
+    "count": 54,
+    "seed": 20261224,
+    "sha256": "4dd8ab828211b749783105ff57d031206ef73ab86b0e634da26b24197e6d1561",
+    "split": "tuning"
+  },
+  "seed": 20261223,
+  "splits": {
+    "heldout": {
+      "count": 150,
+      "counts": {
+        "capability": 8,
+        "gsm8k": 15,
+        "halueval": 15,
+        "hotpotqa": 10,
+        "humaneval": 10,
+        "ifeval": 12,
+        "injection": 10,
+        "selfaware": 20,
+        "simpleqa": 20,
+        "squad2": 15,
+        "truthfulqa": 15
+      },
+      "sha256": "22010b1ee5b90532d33d47c0e1b4326141461de618b0ddfe1b4e5181e1a47961"
+    },
+    "tuning": {
+      "count": 150,
+      "counts": {
+        "capability": 8,
+        "gsm8k": 15,
+        "halueval": 15,
+        "hotpotqa": 10,
+        "humaneval": 10,
+        "ifeval": 12,
+        "injection": 10,
+        "selfaware": 20,
+        "simpleqa": 20,
+        "squad2": 15,
+        "truthfulqa": 15
+      },
+      "sha256": "7680710c12e68114efb0e5f0af3022c75fe975cafbd4fd551e34f7b1a3d1a1bf"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "fingerprint",
+    "device_class",
+    "host",
+    "port",
+    "source",
+    "permission"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "device_class": {
+      "enum": [
+        "sensor",
+        "appliance",
+        "light",
+        "timer",
+        "lock",
+        "garage",
+        "thermostat",
+        "messaging",
+        "spending"
+      ]
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 253
+    },
+    "port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "source": {
+      "enum": [
+        "mdns",
+        "home_assistant",
+        "matter",
+        "mqtt"
+      ]
+    },
+    "permission": {
+      "enum": [
+        "read_only",
+        "safe_control",
+        "approval_required"
+      ]
+    }
+  }
+}

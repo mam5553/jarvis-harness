@@ -1,0 +1,68 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "job_id",
+    "lease_token",
+    "step",
+    "argv_sha256",
+    "output_sha256",
+    "width",
+    "height",
+    "duration_ms",
+    "captions",
+    "paid_inference",
+    "preview_sha256"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "lease_token": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "step": {
+      "enum": [
+        "ytdlp",
+        "whisper",
+        "ffmpeg"
+      ]
+    },
+    "argv_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "output_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "width": {
+      "const": 1080
+    },
+    "height": {
+      "const": 1920
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "captions": {
+      "const": 1
+    },
+    "paid_inference": {
+      "const": 0
+    },
+    "preview_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_id",
+    "origin"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "origin": {
+      "type": "string",
+      "pattern": "^https://[a-z0-9.-]+$",
+      "maxLength": 253
+    }
+  }
+}

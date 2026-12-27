@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "business_name",
+    "city",
+    "host"
+  ],
+  "properties": {
+    "source": {
+      "enum": [
+        "playwright_fixture",
+        "outscraper_fixture"
+      ]
+    },
+    "business_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "city": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 253
+    }
+  }
+}

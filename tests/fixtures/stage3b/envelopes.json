@@ -1,0 +1,5 @@
+[
+  {"role":"phone","name":"briefing.labels","args":{}},
+  {"role":"car","name":"desktop.kill_status","args":{}},
+  {"role":"jarvis_admin","name":"media.queue_status","args":{}}
+]

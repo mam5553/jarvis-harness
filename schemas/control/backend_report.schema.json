@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "version",
+    "license",
+    "captures_screen",
+    "injects_input",
+    "supports_kill_switch",
+    "shell_escape",
+    "network_default",
+    "windows_supported",
+    "vram_mib_claim"
+  ],
+  "properties": {
+    "name": {
+      "enum": [
+        "opensky",
+        "opendive",
+        "cua"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "captures_screen": {
+      "type": "boolean"
+    },
+    "injects_input": {
+      "type": "boolean"
+    },
+    "supports_kill_switch": {
+      "type": "boolean"
+    },
+    "shell_escape": {
+      "type": "boolean"
+    },
+    "network_default": {
+      "type": "boolean"
+    },
+    "windows_supported": {
+      "type": "boolean"
+    },
+    "vram_mib_claim": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

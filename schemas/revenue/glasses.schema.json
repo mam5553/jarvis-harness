@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "device",
+    "scene",
+    "sha256",
+    "duration_s"
+  ],
+  "properties": {
+    "device": {
+      "const": "smart_glasses"
+    },
+    "scene": {
+      "enum": [
+        "field_pov",
+        "mentorship"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "duration_s": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 14400
+    }
+  }
+}

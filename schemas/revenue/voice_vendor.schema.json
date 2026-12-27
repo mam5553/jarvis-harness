@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider",
+    "mode",
+    "handler",
+    "script_id",
+    "secret_slot"
+  ],
+  "properties": {
+    "provider": {
+      "enum": [
+        "retell",
+        "vapi"
+      ]
+    },
+    "mode": {
+      "const": "after_hours"
+    },
+    "handler": {
+      "const": "hosted_vendor"
+    },
+    "script_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "secret_slot": {
+      "const": "vault:voice_vendor"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "fingerprint",
+    "device_class",
+    "permission",
+    "status",
+    "last_seen",
+    "source"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "device_class": {
+      "enum": [
+        "sensor",
+        "appliance",
+        "light",
+        "timer",
+        "lock",
+        "garage",
+        "thermostat",
+        "messaging",
+        "spending"
+      ]
+    },
+    "permission": {
+      "enum": [
+        "read_only",
+        "safe_control",
+        "approval_required"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "stale",
+        "revoked"
+      ]
+    },
+    "last_seen": {
+      "type": "number"
+    },
+    "source": {
+      "enum": [
+        "mdns",
+        "home_assistant",
+        "matter",
+        "mqtt"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+stage = 0
+max_local_heavy_jobs = 1
+council = "explicit_only"
+[slots]
+model = "disabled"
+memory = "disabled"
+browser = "disabled"
+desktop = "disabled"
+firewall = "disabled"
+voice = "disabled"
+devices = "disabled"
+revenue = "disabled"

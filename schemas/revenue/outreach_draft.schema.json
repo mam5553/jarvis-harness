@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lead_id",
+    "channel",
+    "template_id",
+    "city",
+    "subject",
+    "body",
+    "from_name",
+    "postal_json"
+  ],
+  "properties": {
+    "lead_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "channel": {
+      "const": "email_b2b"
+    },
+    "template_id": {
+      "enum": [
+        "warm_intro_v1",
+        "warm_followup_v1"
+      ]
+    },
+    "city": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[^\\x00-\\x1f\\x7f<>{}]+$"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[^\\x00-\\x1f\\x7f<>{}]+$"
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "^(?:[^<>{}]|\\{unsubscribe\\})*\\{unsubscribe\\}(?:[^<>{}]|\\{unsubscribe\\})*$"
+    },
+    "from_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[^\\x00-\\x1f\\x7f<>{}]+$"
+    },
+    "postal_json": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "street",
+        "city",
+        "region",
+        "postal_code",
+        "country"
+      ],
+      "properties": {
+        "street": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f\\x7f<>{}]+$"
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f\\x7f<>{}]+$"
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f\\x7f<>{}]+$"
+        },
+        "postal_code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f\\x7f<>{}]+$"
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f\\x7f<>{}]+$"
+        }
+      }
+    }
+  }
+}

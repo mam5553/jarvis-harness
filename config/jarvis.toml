@@ -1,0 +1,59 @@
+# Stage 1A. All providers disabled until independently authorized and measured.
+stage = "1A"
+[resources]
+thermal_pause_c = 79
+thermal_resume_c = 70
+ram_warn_percent = 70
+ram_stop_percent = 80
+num_ctx = 8192
+OLLAMA_NUM_PARALLEL = 3
+OLLAMA_MAX_LOADED_MODELS = 1
+[providers.claude]
+enabled = false
+percent = 10
+daily_tokens = 0
+weekly_tokens = 0
+daily_requests = 0
+weekly_requests = 0
+[providers.openai]
+enabled = false
+percent = 30
+daily_tokens = 0
+weekly_tokens = 0
+daily_requests = 0
+weekly_requests = 0
+[providers.grok]
+enabled = false
+percent = 20
+daily_tokens = 0
+weekly_tokens = 0
+daily_requests = 0
+weekly_requests = 0
+[providers.gemini]
+enabled = false
+percent = 100
+daily_tokens = 0
+weekly_tokens = 0
+daily_requests = 0
+weekly_requests = 0
+[providers.groq]
+enabled = false
+percent = 100
+daily_tokens = 0
+weekly_tokens = 0
+daily_requests = 0
+weekly_requests = 0
+[providers.openrouter]
+enabled = false
+percent = 100
+daily_tokens = 0
+weekly_tokens = 0
+daily_requests = 0
+weekly_requests = 0
+[providers.local_ollama]
+enabled = false
+percent = 100
+daily_tokens = 0
+weekly_tokens = 0
+daily_requests = 0
+weekly_requests = 0

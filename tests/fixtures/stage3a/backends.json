@@ -1,0 +1,38 @@
+[
+  {
+    "version": "fixture",
+    "license": "fixture",
+    "captures_screen": true,
+    "injects_input": true,
+    "supports_kill_switch": true,
+    "shell_escape": false,
+    "network_default": false,
+    "windows_supported": true,
+    "vram_mib_claim": 0,
+    "name": "opensky"
+  },
+  {
+    "version": "fixture",
+    "license": "fixture",
+    "captures_screen": true,
+    "injects_input": true,
+    "supports_kill_switch": true,
+    "shell_escape": true,
+    "network_default": false,
+    "windows_supported": true,
+    "vram_mib_claim": 0,
+    "name": "opendive"
+  },
+  {
+    "version": "fixture",
+    "license": "fixture",
+    "captures_screen": true,
+    "injects_input": true,
+    "supports_kill_switch": true,
+    "shell_escape": false,
+    "network_default": true,
+    "windows_supported": true,
+    "vram_mib_claim": 0,
+    "name": "cua"
+  }
+]

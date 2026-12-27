@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="stark-gold-ice">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<meta name="theme-color" content="#07090D">
+<meta name="csrf-token" content="{{CSRF}}"><title>JARVIS</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/command_center.css"></head>
+<body>
+<div id="red-alert-banner" class="red-alert-banner" role="alert" aria-live="assertive" hidden><span id="red-alert-banner-text" class="red-alert-banner-text">RED-ALERT SANDBOX MODE ARMED — ISOLATED / LOCALHOST-STAGING ONLY</span><button id="red-alert-disarm" type="button" class="red-alert-disarm-btn">DISARM &amp; RETURN TO NORMAL</button></div>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="icon-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="20 5"/><path d="M12 1v3M23 12h-3M12 23v-3M1 12h3"/></symbol>
+<symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></symbol>
+<symbol id="icon-voice" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+<symbol id="icon-profile" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0114 0v2"/></symbol>
+<symbol id="icon-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H15v-6H9v6H3z"/></symbol>
+<symbol id="icon-council" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="20" r="2"/><path d="M7 7l3 3m4 0 3-3m-5 8v3"/></symbol>
+<symbol id="icon-waves" viewBox="0 0 24 24"><path d="M2 16c4 0 4-9 8-9s4 9 8 9h4M2 21h20"/></symbol>
+<symbol id="icon-approvals" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM8 13l3 3 5-6"/></symbol>
+<symbol id="icon-hardware" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4M8 12h2l2-4 2 8 2-4"/></symbol>
+<symbol id="icon-vault" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2"/></symbol>
+<symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--canvas)"/><circle cx="15" cy="12" r="2" fill="var(--canvas)"/><circle cx="10" cy="18" r="2" fill="var(--canvas)"/></symbol>
+<symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 9l3 3-3 3m6 0h4"/></symbol>
+<symbol id="icon-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-40 12 12)"/></symbol>
+<symbol id="icon-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+<symbol id="icon-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></symbol>
+<symbol id="icon-truck" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 10h4l3 4v4h-7"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></symbol>
+<symbol id="icon-paw" viewBox="0 0 24 24"><circle cx="5" cy="8" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="20" cy="8" r="2"/><path d="M7 17c0-3 3-6 5-6s5 3 5 6-3 4-5 2c-2 2-5 1-5-2z"/></symbol>
+<symbol id="icon-news" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></symbol>
+<symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m4 0h2m-8 3h2"/></symbol>
+<symbol id="icon-inbox" viewBox="0 0 24 24"><path d="M3 4h18l2 11v5H1v-5zM1 15h6l2 3h6l2-3h6"/></symbol>
+<symbol id="icon-finance" viewBox="0 0 24 24"><path d="M4 20V4m0 16h17M8 15l4-5 4 2 5-7"/></symbol>
+<symbol id="icon-driver" viewBox="0 0 24 24"><path d="M3 15l2-8h14l2 8v5h-4v-3H7v3H3zM3 15h18M7 12h1m8 0h1"/></symbol>
+<symbol id="icon-notes" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></symbol>
+<symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 5zM8 9h8m-8 3h5"/></symbol></svg>
+<header class="command-pill glass">
+  <a class="brand" href="/"><svg class="brand-mark" aria-hidden="true"><use href="#icon-ring"/></svg> JARVIS</a>
+  <form id="top-command" class="command-form"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg><input name="text" placeholder="Command Jarvis..." aria-label="Command Jarvis" maxlength="1000" required><button class="top-send" aria-label="Send command">↵</button></form>
+  <div class="header-actions"><span class="local">Local-First</span><div class="clock-stack"><time id="clock">--:--</time><span id="date"></span></div><button class="voice-trigger"><svg class="icon" aria-hidden="true"><use href="#icon-voice"/></svg><span>Talk to Jarvis</span></button><span class="profile" aria-label="Owner profile"><svg class="icon" aria-hidden="true"><use href="#icon-profile"/></svg></span></div>
+</header>
+<main id="cockpit" data-view="home">
+  <aside class="pane left-pane glass">
+    <section class="card council-card" data-section="council"><h2>AI COUNCIL &amp; USAGE</h2><div id="council-list" class="rows well"></div>
+      <form id="council-form" class="well council-form" hidden>
+        <h3>Ask AI Council</h3>
+        <select id="council-target" aria-label="AI Council door">
+          <option value="ollama">Local Ollama (Jarvis)</option>
+          <option value="grok">Grok CLI</option>
+          <option value="codex">Codex CLI (Read-Only)</option>
+          <option value="gemini">Gemini CLI</option>
+        </select>
+        <div class="command-form"><input id="council-input" placeholder="Ask the AI Council..." aria-label="Ask the AI Council" maxlength="1000" required><button id="council-ask">Ask</button></div>
+        <div id="council-reply" class="conversation" aria-live="polite"></div>
+      </form>
+    </section>
+    <section class="card watches-card" data-section="watches"><h2>ACTIVE OPS &amp; WATCHES</h2><div id="watches" class="rows"></div><button class="add-widget" data-add="ops_watch">+ Add Widget</button></section>
+  </aside>
+  <div class="pane center-pane glass">
+    <section class="card agent-hub" data-section="agent-hub" id="agent-hub" hidden>
+      <h2>AGENT HUB</h2><div id="agent-cards" class="agent-cards"></div>
+      <label class="agent-guard"><input type="checkbox" id="agent-guard" checked> Lock Claude guard</label>
+      <div class="agent-hub-panels">
+        <section class="well agent-hub-panel"><h3>Shared Group Room</h3><div id="agent-room" class="agent-stream" aria-live="polite"></div>
+          <form id="agent-message"><label for="agent-text">Message</label><input id="agent-text" maxlength="1000" required placeholder="Hey Jarvis, or @dot…"><label><input id="agent-approve" type="checkbox"> Approve Claude for this message</label><div class="action-bar"><button type="submit">Send to active agent</button><button type="button" id="agent-broadcast">Broadcast to room</button></div></form>
+        </section>
+        <section class="well agent-hub-panel"><h3>Live Activity Feed</h3><div id="agent-feed" class="agent-stream" aria-live="polite"></div><h3>Shared Playbook</h3><ul id="agent-playbook"></ul></section>
+      </div><p id="agent-notice" role="status" class="muted"></p>
+    </section>
+    <section class="card live-card" data-section="live">
+      <div class="section-head"><h2><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg> LIVE JARVIS</h2><span class="status" id="voice-state">Idle</span></div>
+      <div class="live-hero"><p id="summary" role="status">Connecting to local runtime…</p>
+        <div class="waveform" id="waveform" data-state="idle" aria-hidden="true"><svg viewBox="0 0 300 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="wave-gradient" gradientUnits="userSpaceOnUse" x1="0" x2="300" y1="0" y2="0"><stop stop-color="#E8C98E" stop-opacity=".12"/><stop offset=".38" stop-color="#E8C98E"/><stop offset=".48" stop-color="#FFF3D8"/><stop offset=".65" stop-color="var(--ice)"/><stop offset="1" stop-color="var(--ice)" stop-opacity=".12"/></linearGradient>
+            <radialGradient id="wave-warm"><stop stop-color="#F8D99E" stop-opacity=".75"/><stop offset="1" stop-color="#E8C98E" stop-opacity="0"/></radialGradient>
+            <radialGradient id="wave-cool"><stop stop-color="var(--ice)" stop-opacity=".55"/><stop offset="1" stop-color="var(--ice)" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="134" cy="50" rx="65" ry="20" fill="url(#wave-warm)" class="wave-bloom"/>
+          <ellipse cx="190" cy="50" rx="66" ry="21" fill="url(#wave-cool)" class="wave-bloom"/>
+          <path class="wave-spine" d="M0 50H300"/>
+          <g class="frequency-bars">
+          <path d="M1 48.8V51.2 M13.5 48.8V51.2 M26 48.4V51.5 M38.5 48.1V51.7 M51 48.2V52.0 M63.5 45.8V54.3 M76 46.7V53.6 M88.5 37.5V60.5 M101 44.0V54.2 M113.5 40.6V56.3 M126 28.4V65.2 M138.5 30.8V69.0 M151 29.7V69.9 M163.5 28.5V74.9 M176 16.0V77.6 M188.5 35.4V63.6 M201 25.5V67.3 M213.5 45.4V53.9 M226 42.3V57.0 M238.5 45.8V54.3 M251 47.6V52.3 M263.5 48.3V51.5 M276 47.7V52.2 M288.5 48.2V51.6"/>
+          <path d="M3.5 48.8V51.2 M16 48.5V51.4 M28.5 48.1V51.7 M41 46.0V52.7 M53.5 46.3V53.5 M66 47.4V53.0 M78.5 45.9V53.3 M91 31.8V62.7 M103.5 36.3V65.8 M116 44.0V55.8 M128.5 43.8V58.1 M141 22.2V76.5 M153.5 32.8V69.9 M166 36.1V65.3 M178.5 21.7V79.5 M191 27.9V64.8 M203.5 44.0V53.9 M216 40.4V59.4 M228.5 45.3V54.1 M241 46.6V53.5 M253.5 44.4V55.6 M266 47.3V52.6 M278.5 48.4V51.6 M291 48.6V51.4"/>
+          <path d="M6 48.8V51.2 M18.5 48.8V51.2 M31 47.0V52.8 M43.5 48.1V51.7 M56 48.1V52.1 M68.5 43.3V57.7 M81 46.4V53.0 M93.5 44.6V55.5 M106 38.1V59.7 M118.5 43.9V55.8 M131 23.5V65.0 M143.5 16.6V84.8 M156 2.5V91.1 M168.5 33.5V67.2 M181 41.9V58.6 M193.5 43.2V55.6 M206 35.5V61.5 M218.5 39.3V60.6 M231 43.0V55.5 M243.5 43.2V55.3 M256 47.6V52.2 M268.5 47.6V52.2 M281 48.3V51.7 M293.5 48.7V51.2"/>
+          <path d="M8.5 48.6V51.3 M21 48.7V51.2 M33.5 47.9V51.9 M46 45.7V53.3 M58.5 47.7V52.1 M71 46.9V53.3 M83.5 42.5V57.0 M96 43.9V55.7 M108.5 35.8V63.2 M121 36.6V63.0 M133.5 29.9V70.2 M146 9.7V79.8 M158.5 35.5V62.5 M171 41.9V58.1 M183.5 15.7V74.9 M196 43.2V56.7 M208.5 37.4V61.3 M221 41.6V58.5 M233.5 40.8V55.8 M246 46.0V54.4 M258.5 48.1V52.0 M271 48.0V51.9 M283.5 48.5V51.5 M296 48.4V51.5"/>
+          <path d="M11 48.8V51.2 M23.5 48.5V51.5 M36 48.5V51.6 M48.5 46.7V52.6 M61 47.4V52.1 M73.5 44.5V57.1 M86 34.7V64.4 M98.5 39.0V58.2 M111 35.0V62.5 M123.5 15.4V78.0 M136 36.8V57.9 M148.5 16.7V76.9 M161 33.4V60.4 M173.5 30.9V66.1 M186 35.3V61.5 M198.5 39.8V61.5 M211 43.4V58.3 M223.5 46.6V53.6 M236 40.0V56.9 M248.5 44.5V55.2 M261 47.4V52.3 M273.5 47.7V52.0 M286 48.1V51.6 M298.5 48.6V51.4"/>
+          </g>
+        </svg></div>
+      </div>
+      <div class="call-actions"><button class="voice-trigger primary"><svg class="icon" aria-hidden="true"><use href="#icon-voice"/></svg><span>Talk to Jarvis</span></button><button id="mute" hidden>Mute</button><button id="end-call" hidden>End Call</button><button id="approve-nav">Approve (0)</button><button id="run-wave">Wave 1 status</button><button data-add="daily_module">+ Module</button></div>
+      <form id="live-command" class="command-form"><svg class="icon" aria-hidden="true"><use href="#icon-chat"/></svg><input name="text" placeholder="Message Jarvis..." aria-label="Message Jarvis" maxlength="1000" required><button>Send</button><button type="button" id="show-conversation" aria-label="Open conversation" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-chat"/></svg></button></form>
+    </section>
+    <section class="card well waves-card" data-section="waves"><h2>INCOME WAVES</h2><div id="waves" class="rows"></div></section>
+    <section class="card well modules-card" data-section="modules"><h2>DAILY LIFE &amp; OPS</h2><div id="tiles" class="tiles"><button id="add-tile" data-add="daily_module" class="tile add-tile"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg><span>+ Add</span></button></div></section>
+    <section class="card" data-section="approvals" hidden><h2>APPROVALS</h2><div id="approvals"></div></section>
+    <section class="card" data-section="tasks" hidden><h2>WAVE TASK QUEUE</h2><form id="task-form" class="stage12-form"><input name="title" aria-label="Task title" maxlength="140" required placeholder="New task"><select name="wave" aria-label="Wave"><option value="1">Wave 1</option><option value="2">Wave 2</option><option value="3">Wave 3</option><option value="4">Wave 4</option></select><button>Add task</button></form><div id="task-list" class="rows"></div></section><section class="card" data-section="settings" hidden><h2>SETTINGS</h2><h3 id="display-layout-label">Display Layout</h3><div id="view-modes" class="view-modes" role="group" aria-labelledby="display-layout-label"></div><h3>Appearance</h3><div id="themes" class="themes"></div><h3>Manage widgets &amp; modules</h3><div id="manager" class="rows"></div><h2>JARVIS MEMORY</h2><div id="memory-summary" class="muted"></div><form id="memory-form" class="stage12-form"><input name="text" aria-label="Learned fact" maxlength="240" required placeholder="Remember a non-private fact"><button>Remember</button></form><div id="memory-list" class="rows"></div></section>
+  </div>
+  <aside class="pane right-pane glass">
+    <section class="card hardware-card" data-section="hardware"><h2>HARDWARE PULSE</h2><div class="health-ring" title="Measured hardware headroom from CPU load, RAM load and GPU temperature"><svg viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="health-gradient" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="var(--ice)"/><stop offset=".48" stop-color="#DCD9BE"/><stop offset="1" stop-color="var(--gold)"/></linearGradient><filter id="health-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="80" cy="80" r="69" class="ring-track"/><circle id="health-arc" cx="80" cy="80" r="69" pathLength="100" class="ring-value" stroke-dasharray="0 100"/></svg><div><strong id="health-value">N/A</strong><span>System Health</span></div></div><div id="hardware" class="telemetry"></div></section>
+    <section class="card well compact" data-section="mode"><div class="control-label"><h2><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg> LITE MODE</h2><p id="mode-status" role="status">Loading mode</p></div><button id="mode-toggle" disabled>Change mode</button></section>
+    <section class="card well compact" data-section="kill"><div class="control-label"><h2><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg> GUARDED KILL SWITCH</h2></div><button id="kill" class="control-pill" aria-label="Activate kill switch"><span id="kill-state" class="status">Unknown</span></button><button id="resume-runtime" class="control-pill" type="button" hidden>Resume Runtime</button></section>
+    <section id="red-alert-card" class="card well compact red-alert-card" data-section="kill"><div class="control-label"><h2><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg> RED-ALERT SANDBOX</h2><p id="red-alert-status" role="status">Standby (Normal Mode)</p></div><button id="red-alert-arm" type="button" class="control-pill danger" aria-label="Arm Red-Alert Sandbox">Arm Red-Alert Sandbox</button></section>
+    <section class="card well compact opensky-card" data-section="opensky"><div class="control-label"><h2><svg class="icon" aria-hidden="true"><use href="#icon-orbit"/></svg> OPENSKY</h2><p id="opensky-status" role="status">Loading Opensky</p></div><button id="opensky-toggle" disabled aria-label="Toggle Opensky">Enable Opensky</button>
+      <div id="opensky-panel" class="opensky-panel" hidden>
+        <button id="desktop-toggle" type="button" disabled>Desktop control unavailable</button>
+        <div id="opensky-providers" class="opensky-list" role="listbox" aria-label="Opensky cloud provider">
+          <button type="button" data-provider="gemini" role="option">Gemini</button>
+          <button type="button" data-provider="grok" role="option">Grok</button>
+          <button type="button" data-provider="openai" role="option">OpenAI</button>
+        </div>
+        <div id="opensky-variants" class="opensky-list" role="listbox" aria-label="Opensky model variant" hidden>
+          <!-- Variant buttons are rendered from the server catalog (/api/opensky/status). -->
+        </div>
+        <button id="opensky-back" type="button" hidden>Back to providers</button>
+        <p id="opensky-selection" class="muted" role="status"></p>
+        <ul id="opensky-tool-access" class="opensky-list muted" role="status" aria-label="Opensky tool access"></ul>
+      </div>
+    </section>
+    <section class="card well compact" data-section="vault"><div class="control-label"><h2><svg class="icon" aria-hidden="true"><use href="#icon-vault"/></svg> OWNER PRIVATE VAULT</h2></div><button id="open-vault" class="control-pill"><span id="financial-status" role="status">Locked</span></button><div id="vault-controls" hidden><label>Private code<input type="password" id="private-code" autocomplete="off"></label><div class="action-bar"><button id="financial-unlock">Unlock</button><button id="financial-lock">Re-lock</button></div><pre id="financial-data" hidden></pre></div></section>
+  </aside>
+</main>
+<nav class="dock glass" aria-label="Command center views"><button data-view="home" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg><span>Home</span></button><button data-view="council"><svg class="icon" aria-hidden="true"><use href="#icon-council"/></svg><span>Council</span></button><button data-view="waves"><svg class="icon" aria-hidden="true"><use href="#icon-waves"/></svg><span>Waves</span></button><button data-view="approvals"><svg class="icon" aria-hidden="true"><use href="#icon-approvals"/></svg><span>Approvals</span></button><button data-view="hardware"><svg class="icon" aria-hidden="true"><use href="#icon-hardware"/></svg><span>Hardware</span></button><button data-view="vault"><svg class="icon" aria-hidden="true"><use href="#icon-vault"/></svg><span>Vault</span></button><button data-view="settings"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg><span>Settings</span></button><button data-view="agent-hub" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-council"/></svg><span>Agents</span></button></nav>
+<aside id="transcript-popover" class="glass transcript-popover" aria-label="Jarvis conversation" hidden><div class="section-head"><h2>CONVERSATION</h2><button id="clear-conversation" type="button">Clear</button><button id="close-conversation" aria-label="Close conversation">×</button></div><p id="voice-note" class="muted" role="status"></p><div id="conversation" class="conversation" aria-live="polite"><p class="muted">Ask Jarvis about your system, waves or approvals.</p></div></aside>
+<div id="notice" role="status" aria-live="polite"></div>
+<dialog id="module-dialog" class="glass"><form id="module-form"><h2 id="module-title">Add module</h2><label>Name<input name="name" required maxlength="60" pattern="[A-Za-z][A-Za-z0-9 _\-]{0,59}"></label><label>Status<select name="status"><option>Ready</option><option>Live</option><option>Waiting</option><option>Daily</option><option>Planned</option><option>Paused</option><option>Complete</option></select></label><div class="action-bar"><button type="button" data-close="module-dialog">Cancel</button><button class="primary">Save</button></div></form></dialog>
+<dialog id="kill-dialog" class="glass"><h2>Activate kill switch?</h2><p>Stops gateway actions and halts the scheduler.</p><div class="action-bar"><button data-close="kill-dialog">Cancel</button><button id="confirm-kill" class="danger">Confirm stop</button></div></dialog>
+<dialog id="resume-dialog" class="glass"><h2>Resume runtime?</h2><p>Restarts the scheduler and gateway after the kill switch.</p><div class="action-bar"><button data-close="resume-dialog">Cancel</button><button id="confirm-resume">Confirm resume</button></div></dialog>
+<dialog id="red-alert-dialog" class="glass red-alert-dialog"><h2>Arm Red-Alert Sandbox Mode?</h2><p>Switches the dashboard to high-contrast red alert for isolated localhost and allowlisted staging self-pentest checks only. Tailscale, public targets, personal folders, and secrets remain blocked.</p><div class="action-bar"><button id="red-alert-cancel" type="button" data-close="red-alert-dialog">Cancel</button><button id="red-alert-confirm" type="button" class="danger">Confirm Arm</button></div></dialog>
+<script type="module" src="/mode_controls.js"></script><script type="module" src="/opensky_controls.js"></script><script type="module" src="/red_alert_controls.js"></script><script type="module" src="/command_center.js"></script><script type="module" src="/agent_hub.js"></script>
+</body></html>

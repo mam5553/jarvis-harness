@@ -1,0 +1,22 @@
+[
+  {
+    "speaker": "A",
+    "seq": 0,
+    "text": "Check desktop status"
+  },
+  {
+    "speaker": "B",
+    "seq": 0,
+    "text": "Check browser status"
+  },
+  {
+    "speaker": "A",
+    "seq": 1,
+    "text": "Finish A"
+  },
+  {
+    "speaker": "B",
+    "seq": 1,
+    "text": "Finish B"
+  }
+]

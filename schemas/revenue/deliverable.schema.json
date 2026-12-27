@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "client_id",
+    "kind",
+    "status",
+    "artifact_sha256",
+    "tier"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "kind": {
+      "enum": [
+        "white_label",
+        "audit",
+        "media",
+        "mentorship_notes"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "ready",
+        "approved_unsent"
+      ]
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tier": {
+      "const": "tier2_ops"
+    }
+  }
+}

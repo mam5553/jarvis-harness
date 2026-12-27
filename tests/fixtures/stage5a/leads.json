@@ -1,0 +1,21 @@
+{
+  "lead": {
+    "source": "outscraper_fixture",
+    "business_name": "Example Bakery",
+    "contact_email": "lead@example.test",
+    "contact_phone": "202-555-0100"
+  },
+  "audit": {
+    "source": "playwright_fixture",
+    "business_name": "Example Bookshop",
+    "city": "Example City",
+    "host": "bookshop.example.test"
+  },
+  "postal": {
+    "street": "123 Example Street",
+    "city": "Example City",
+    "region": "EX",
+    "postal_code": "00000",
+    "country": "Example Country"
+  }
+}

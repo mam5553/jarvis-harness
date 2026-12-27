@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "client_id",
+    "kind",
+    "amount_cents",
+    "currency",
+    "external_ref",
+    "debt_bps",
+    "upgrade_bps",
+    "debt_cents",
+    "upgrade_cents",
+    "executed",
+    "created"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "client_id": {
+      "type": "null"
+    },
+    "kind": {
+      "const": "proposal"
+    },
+    "amount_cents": {
+      "type": "integer",
+      "minimum": 100000
+    },
+    "currency": {
+      "const": "USD"
+    },
+    "external_ref": {
+      "type": "null"
+    },
+    "debt_bps": {
+      "type": "integer",
+      "minimum": 8000,
+      "maximum": 8500
+    },
+    "upgrade_bps": {
+      "type": "integer",
+      "minimum": 1500,
+      "maximum": 2000
+    },
+    "debt_cents": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "upgrade_cents": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "executed": {
+      "const": 0
+    },
+    "created": {
+      "type": "number"
+    }
+  }
+}

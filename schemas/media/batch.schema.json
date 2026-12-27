@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "purpose", "client_id", "caption"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "purpose": {"enum": ["drip", "brand_test", "client"]},
+    "client_id": {"type": ["string", "null"]},
+    "caption": {"type": "string", "minLength": 1, "maxLength": 4000}
+  },
+  "if": {"properties": {"purpose": {"const": "client"}}},
+  "then": {"properties": {"client_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"}}},
+  "else": {"properties": {"client_id": {"type": "null"}}}
+}

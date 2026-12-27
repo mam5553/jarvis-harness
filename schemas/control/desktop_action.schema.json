@@ -1,0 +1,87 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_id",
+    "command",
+    "params"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "command": {
+      "enum": [
+        "focus_window",
+        "hotkey"
+      ]
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "chord": {
+          "enum": [
+            "copy",
+            "paste",
+            "save",
+            "alt_tab"
+          ]
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "command": {
+          "const": "focus_window"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "command": {
+          "const": "hotkey"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "chord"
+          ],
+          "properties": {
+            "chord": {
+              "enum": [
+                "copy",
+                "paste",
+                "save",
+                "alt_tab"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

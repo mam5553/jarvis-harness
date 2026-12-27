@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "business_name",
+    "contact_email",
+    "contact_phone"
+  ],
+  "properties": {
+    "source": {
+      "enum": [
+        "playwright_audit",
+        "outscraper_fixture",
+        "manual"
+      ]
+    },
+    "business_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "contact_email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 254,
+      "pattern": "^[a-zA-Z0-9_+%-]+(?:\\.[a-zA-Z0-9_+%-]+)*@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)+$"
+    },
+    "contact_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 80
+    }
+  }
+}

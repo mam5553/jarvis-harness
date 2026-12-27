@@ -1,0 +1,61 @@
+# Testing on Windows
+Run npm.cmd test from the JARVIS root. Equivalent direct command is pwsh -NoProfile -File scripts/check_stage.ps1 -Stage 1A. No server is required. Use Python 3.12, Node 24, npm, PowerShell 7, Git and Docker Compose. The installed paths are .stage0-venv and node_modules. On a new machine get installation approval first, then run from PowerShell:
+
+    dev\.venvs\jarvis_interface\Scripts\python.exe -m venv --system-site-packages .stage0-venv
+    .stage0-venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+    npm.cmd ci --ignore-scripts --no-audit --no-fund
+    git config --local core.hooksPath .githooks
+
+The gate checks tooling, source and index, whitespace, Ruff, pytest and synthetic evals, ESLint, Vitest, Compose configuration only, legacy unittest discovery and protected metadata. It prints the TEMP log directory. Empty Git index is permitted during initial development. Review Git staged paths before committing. The hook normally repeats the gate. For the single-run protocol, commit the exact reviewed, already-gated index with a command-scoped hook override only after a green gate. No live app start, model request or Docker pull. The reviewed legacy inventory in LEGACY_TEST_BASELINE.md is reported in full. Only matched existing outcomes are non-blocking. Both pristine and patched copies must match discovery. Any added failure, error or skip, changed signature, lost test, child crash or timeout blocks. Retire resolved rows through reviewed changes only. For diagnostics run npm.cmd run test:ui or npm.cmd run lint.
+
+Stage 1B tests must exercise the real gateway, cross-tier denial, injection, consent replay, redaction, quotas and Retry-After, degraded quarantine, single heavy lease under contention, breaker, verification provenance and private briefing isolation. Disabled slots alone cannot prove those properties.
+
+Stage 1A tests cover the spec compiler, strict JSON, usage windows, quota overflow, privacy routing, worker caps, evidence and idempotency, circuit breaker, queue leases, recovery, simulated thermal and RAM pause, and the integrated offline harness. The evals tree must match commit 0358186. All providers are disabled in config/jarvis.toml. RUN_LIVE_EVALS=1 is required for future live cloud evaluation entry points and does not authorize a provider. No live model evaluation is included in this stage.
+
+Production promotion is separate. Follow CLAUDE.md for the offline copy, resource checks, dev\selftest.py three runs, dev\gate.py scoring, smoke, 18-message acceptance and post-owner-restart dev\buildcheck.py. Never infer restart readiness from this gate.
+
+## Optional coding tools
+Graphify (graphifyy[mcp]) is an optional local code-graph tool, not a runtime adapter or a prerequisite for offline tests. Install it as a user tool outside the source tree (`uv tool install "graphifyy[mcp]"`, or the isolated venv `.\.stage0-venv\Scripts\python.exe -m venv .graphify-tools; .\.graphify-tools\Scripts\python.exe -m pip install "graphifyy[mcp]"`). From the JARVIS root run `graphify .` (writes `graphify-out/graph.json`) and `graphify hook install` (refreshes the graph on commit), then register the local MCP server for Codex (`codex mcp add graphify -- graphify-mcp <USER_HOME>/JARVIS/graphify-out/graph.json`) and Claude Code with the same command and graph path. Keep graph artifacts and tool environments outside the source allowlist (`graphify-out/` and `.graphify-tools/` are git-ignored).
+Context7 MCP is not configured here. TODO: after explicit service approval, register with `codex mcp add context7 -- npx -y @upstash/context7-mcp` in a separate development environment.
+
+## Stage 1B-1 offline security gateway
+The isolated Stage 1A harness now routes registered tool handlers through the deterministic Stage 1B-1 gateway. Trusted host code injects the actor policy, exact egress allowlist, human approval authority, encrypted secret vault and local classifier. The default harness admits only registered local read-only tools and uses deterministic screening. External tool sources and egress require a supplied local scanner; TODO: install/review PromptGuard 2 or LlamaFirewall and wire its trusted offline scorer after approval. No live external transport is configured. Contextual trusted adapters must use only their gateway-bound destination and checkpoint, and must never encode or disclose secret material. The gateway blocks detected secret output and sanitizes handler errors; arbitrary malicious Python handlers are outside this harness's security boundary.
+The gateway's SQLite stop and approval state survive restart. A stop blocks subsequent dispatch and receipt publication; already-running synchronous handlers must cooperate with their checkpoint. The owner authorization object is supplied by the authenticated host and never exposed to model decisions. The gateway uses the installed `cryptography` Fernet implementation for authenticated encryption. The key is injected by host code, encrypted slots are isolated in memory, and no production vault is opened. TODO: integrate a reviewed OS-backed key provider and trusted external transports separately. Fixture tests use synthetic ephemeral secrets and no model calls.
+
+## Stage 1B-2 isolated owner briefing
+
+The host explicitly constructs a Briefing using the isolated Hub and authenticated owner authority. The command is "Hey Jarvis, what's going on?" The host can optionally construct Dashboard with that authority, provide its generated owner code to the owner locally, and call serve. Open http://127.0.0.1:<assigned port>/ and authenticate as owner. No listener or scheduler is started by imports or Hub construction. The view uses no external assets and serves only loopback, checks Host and Origin, and requires an owner code plus CSRF proof for changes. It uses the Stage 1A settings file and validates all allocations before publication. The provider authorization set is independent of the slider.
+
+An isolated LocalBriefingVault accepts encrypted synthetic Tier 1 reminders and medication alerts from the trusted host. TODO: connect an owner-authorized local record vault and home alert adapter after review. Missing sources are surfaced as unavailable. Real live vault state must remain outside this harness.
+
+HealthCheck.request queues a run for a specific date, approved via the existing one-use authority within its one-hour validity window before 02:30. A local supervisor must explicitly invoke run during that minute. The check stores only failure labels (including interruption) and surfaces them between 05:00 and noon on the run date. Docker is queried using the local daemon endpoint, and the required drive must have the JARVIS_DATA volume label. TODO: wire trusted adapter heartbeat collection and an owner-approved scheduling mechanism separately.
+
+SandboxOptimizer accepts candidate diffs and rollback steps from a trusted isolated sandbox host. The default offline evaluator applies textual edits to existing allowlisted hub Python files in a disposable source-only copy, runs fixed Stage 1A/1B fixture tests and synthetic default-deny evals under the existing Python I/O guard, and returns a candidate-bound receipt only on success. No cloud tokens or inherited credentials are used. The guard is defense in depth for trusted Python changes (see SECURITY.md). At most three are queued per Sunday across invocations. TODO: connect a reviewed proposal generator. The optimizer never applies a diff to the working tree. Approving one binds its exact payload and does not authorize any other proposal. Review and apply separately in an approved sandbox, and revert with its provided rollback steps if regression occurs. No scheduling or production promotion is included.
+
+The localhost dashboard launcher is available through `.stage0-venv\Scripts\python.exe -B scripts/start_dashboard.py --port 0`. It prints the assigned loopback URL, uses HTTP Basic username `owner` and the token supplied in `JARVIS_DASHBOARD_TOKEN` or an ephemeral token stored in a private temporary token file (only the file path is printed). The launcher creates fresh isolated session state, rejects all other hosts, and starts only when explicitly invoked. Stop with Ctrl+C.
+
+Rollback this stage by reverting the reviewed Stage 1B-2 source commit after owner approval. The isolated additive SQLite tables can be retained; they are unused by Stage 1A/1B-1. No live state migration is needed.
+
+
+## Stage 2A offline memory
+
+Stage 2A memory tests exercise the in-memory ops store, a separate encrypted temp Tier 1 vault, actual gateway dispatch and JSON-RPC, and an isolated public draft directory. The tests validate the disabled Compose profile with the local Compose parser; no image is pulled, container started, database connection opened, or model called. The Zengram SQL contract is inspected as text, including role grants and revocation policies. TODO: review and authorize an authenticated local Postgres/pgvector MCP transport and owner transaction before enabling it. The enable flag and a DSN alone cannot activate it; the current connect method always raises IntegrationUnavailable. The memory slot still resolves as unavailable.
+
+To keep the review to fifteen paths, the ops protocol, fixture, deterministic embedding and disabled Zengram adapter share hub/memory/ops_store.py. The MCP input schemas are in hub/memory/mcp_server.py, with local Tier 1 validation in tier1_vault.py. Synthetic records are in tests/test_stage2a_memory.py. The fixed zero-retention destination offline-zero-retention is a local inert acknowledgement stub requiring one-use owner approval; all other destinations are unavailable. It does not handle a private body. To roll back, revert the reviewed Stage 2A commit. The existing Stage 1 schema, runtime and providers require no migration.
+
+## Stage 2B offline devices and briefing
+Stage 2B device tests use fixture advertisements and the Stage 1 approval store. They do not browse mDNS, connect to Home Assistant, commission Matter, or open an MQTT socket. Briefing tests pass `Tier1BriefingSource` and `home_alert_labels` into the existing `Briefing` constructor. The dashboard launcher stays on isolated state.
+
+Stage 3A control tests use an injected page, an injected revoker, and fixture transcripts. They do not launch a browser, load Whisper, call Gemini Live or OpenAI Realtime, or open a socket. `resolve()` remains unavailable for the browser, desktop, and voice slots. Roll back by reverting the reviewed Stage 3A commit after approval; the isolated additive tables can remain unused.
+
+Stage 3B remote tests ingest fixture envelopes and an injected outbound dial. They do not start Tailscale, listen on a socket, or execute a shell. Named actions are the four catalog strings.
+Stage 4A media tests enqueue heavy local jobs against a temp Stage 1 store and an injected sensor. They do not run yt-dlp, Whisper.cpp, or ffmpeg. Paid inference stays 0 and `Router.call` stays 0.
+
+For yt-dlp, the owner-provided evidence note records the exact HTTPS source URL in the specified rights row. The host may inject an inert argument-plan recorder. TODO: separately review and authorize any real media binary integration. Render receipts are inserted by a SQLite trigger in the existing dispatcher completion transaction.
+Stage 4B schedule tests cover the 14-day zero-budget brand test, heavy-job release, duplicate slots, and one-use publish approval. They do not contact Instagram or any other host.
+
+Stage 5A outreach tests use fixture leads and the Stage 1 approval store. They do not send email, call Outscraper, launch a browser, or open a socket. SMS and Instagram DM channels are rejected by schema.
+
+Stage 5B ledger tests reconcile fixture cents, reject duplicate charges, and record debt and upgrade figures as unexecuted proposals. Hosted voice config rejects local Ollama. Glasses ingest is a one-use local approval. No payment, telephony, or upload socket is opened.
+
+Tier 3 free overflow tests use injected offline adapters, real SQLite reservations and persisted cooldowns. Explicit authorization, public tier, screening, known minute and day caps and OpenRouter free models are required. No live provider transport is configured.

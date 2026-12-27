@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "days", "budget_cents", "paid_inference", "slots"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "days": {"type": "integer", "const": 14},
+    "budget_cents": {"type": "integer", "const": 0},
+    "paid_inference": {"type": "integer", "const": 0},
+    "slots": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["day_index", "caption"],
+        "properties": {
+          "day_index": {"type": "integer", "minimum": 0, "maximum": 13},
+          "caption": {"type": "string", "minLength": 1, "maxLength": 4000}
+        }
+      }
+    }
+  }
+}

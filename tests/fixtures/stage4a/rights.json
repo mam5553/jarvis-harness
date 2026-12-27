@@ -1,0 +1,34 @@
+[
+  {
+    "id": "00000000000000000000000000000001",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+    "basis": "owner_original",
+    "holder": "Synthetic holder",
+    "evidence_note": "https://example.test/source.mp4",
+    "expires": null
+  },
+  {
+    "id": "00000000000000000000000000000002",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000002",
+    "basis": "licensed",
+    "holder": "Synthetic holder",
+    "evidence_note": "https://example.test/source.mp4",
+    "expires": 2000
+  },
+  {
+    "id": "00000000000000000000000000000003",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000003",
+    "basis": "public_domain",
+    "holder": "Synthetic holder",
+    "evidence_note": "https://example.test/source.mp4",
+    "expires": null
+  },
+  {
+    "id": "00000000000000000000000000000004",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000004",
+    "basis": "client_authorized",
+    "holder": "Synthetic holder",
+    "evidence_note": "https://example.test/source.mp4",
+    "expires": 2000
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name":"jarvis-stage-zero",
+  "version":"0.1.0",
+  "private":true,
+  "type":"module",
+  "scripts":{
+    "test":"pwsh -NoProfile -File scripts/check_stage.ps1 -Stage 1A",
+    "test:ui":"vitest run --configLoader native",
+    "lint":"eslint dashboard vitest.config.mjs eslint.config.mjs"
+  },
+  "devDependencies":{"eslint":"9.39.2","vitest":"4.0.18"}
+}

@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "source_sha256",
+    "basis",
+    "holder",
+    "evidence_note",
+    "expires"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "basis": {
+      "enum": [
+        "owner_original",
+        "licensed",
+        "public_domain",
+        "client_authorized"
+      ]
+    },
+    "holder": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "evidence_note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "expires": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "basis": {
+        "enum": [
+          "licensed",
+          "client_authorized"
+        ]
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "expires": {
+        "type": "number"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "expires": {
+        "type": "null"
+      }
+    }
+  }
+}
