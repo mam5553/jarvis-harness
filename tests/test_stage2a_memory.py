@@ -636,10 +636,15 @@ def test_compose_public_isolation_and_path_jail(memory, tmp_path):
         DOCKER_CONFIG=str(tmp_path), USERPROFILE=str(tmp_path), HOME=str(tmp_path)
     )
     command = which("docker-compose")
-    assert command is not None
+    if command is not None:
+        compose = [command]
+    else:
+        docker = which("docker")
+        assert docker is not None, "Docker Compose is required for this check"
+        compose = [docker, "compose"]
     result = subprocess.run(
         [
-            command,
+            *compose,
             "--env-file",
             ".env.example",
             "-f",

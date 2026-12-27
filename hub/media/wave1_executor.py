@@ -22,6 +22,21 @@ from hub.providers.local_runner import (
 from .adapters import jail_path
 
 
+# Windows reserved device names, enforced on every platform so a slug that is
+# unsafe on Windows is rejected everywhere. pathlib's is_reserved() only
+# reports these on Windows and is deprecated.
+_WINDOWS_RESERVED_NAMES = frozenset(
+    {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"}
+    | {f"COM{digit}" for digit in "123456789"}
+    | {f"LPT{digit}" for digit in "123456789"}
+)
+
+
+def _windows_reserved_name(slug: str) -> bool:
+    stem = slug.split(".", 1)[0].rstrip(" ").upper()
+    return stem in _WINDOWS_RESERVED_NAMES
+
+
 _PLATFORMS = {"reels": "Reels", "shorts": "Shorts", "tiktok": "TikTok"}
 _LOCAL_INPUT = [
     "-protocol_whitelist",
@@ -174,7 +189,7 @@ class Wave1ClipExecutor:
         if (
             type(slug) is not str
             or not re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", slug)
-            or Path(slug).is_reserved()
+            or _windows_reserved_name(slug)
         ):
             raise ControlDenied("invalid job slug")
         directory = self.staging_root / slug

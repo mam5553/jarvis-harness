@@ -534,9 +534,14 @@ def test_watch_ignores_empty_file_until_written(paths):
     target = paths.outbox / "r2.md"
     target.write_text("", encoding="utf-8")
 
+    written = []
+
     def writer(t):
-        if t >= 4:
+        # Write the answer once. Rewriting on every poll would keep changing the
+        # modification time, so the stability check could never settle.
+        if t >= 4 and not written:
             target.write_text("answer", encoding="utf-8")
+            written.append(t)
 
     ft.hooks.append(writer)
     assert (

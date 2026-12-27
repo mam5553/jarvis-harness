@@ -47,8 +47,13 @@ REPO = Path(__file__).resolve().parents[1]
 SETTINGS = REPO / "config" / "jarvis.toml"
 
 
+def _cool_hardware():
+    """Deterministic safe telemetry so scheduler tests do not depend on a host GPU."""
+    return HardwareTelemetry(45.0, 512, 6144, 32.0)
+
+
 def _open(path):
-    book = LocalScheduler(path)
+    book = LocalScheduler(path, safety_probe=_cool_hardware)
     return book
 
 

@@ -144,6 +144,19 @@
 !/tests/fixtures/stage5b/
 /tests/fixtures/stage5b/*
 !/tests/fixtures/stage5b/payments.json
+!/tests/fixtures/council_policy/
+/tests/fixtures/council_policy/*
+!/tests/fixtures/council_policy/dev/
+/tests/fixtures/council_policy/dev/*
+!/tests/fixtures/council_policy/dev/jarvis_control/
+/tests/fixtures/council_policy/dev/jarvis_control/*
+!/tests/fixtures/council_policy/dev/jarvis_control/tools_registry.py
+!/tests/fixtures/council_policy/dev/jarvis_input_bus/
+/tests/fixtures/council_policy/dev/jarvis_input_bus/*
+!/tests/fixtures/council_policy/dev/jarvis_input_bus/conversation.py
+!/tests/fixtures/council_policy/dev/jarvis_research/
+/tests/fixtures/council_policy/dev/jarvis_research/*
+!/tests/fixtures/council_policy/dev/jarvis_research/council.py
 
 # Stage 6 local runtime, doctor, and sanitized showcase
 !/hub/runtime.py

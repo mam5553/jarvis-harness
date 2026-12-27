@@ -68,7 +68,16 @@ def permitted(rel):
     )
 
 
-def build(source=ROOT / "dev"):
+PUBLIC_COUNCIL_FIXTURE = ROOT / "tests" / "fixtures" / "council_policy" / "dev"
+
+
+def build(source=None):
+    if source is None:
+        # The private runtime tree is not part of the public export; fall back to
+        # the synthetic public fixture that carries the same reviewed anchors.
+        source = ROOT / "dev"
+        if not source.is_dir():
+            source = PUBLIC_COUNCIL_FIXTURE
     if source.is_symlink() or source.is_junction():
         raise ValueError("unsafe source")
     dest = Path(tempfile.mkdtemp(prefix="jarvis-stage0-")) / "dev"
